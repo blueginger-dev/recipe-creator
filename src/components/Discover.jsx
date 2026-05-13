@@ -66,18 +66,20 @@ export default function Discover() {
 
         <div className="time-filter">
           <label>
-            <span>Time</span>
+            <span>Journey time</span>
             <span className="time-label">{timeLabel}</span>
           </label>
-          <input
-            type="range"
-            min={10}
-            max={MAX_TIME}
-            step={5}
-            value={maxTime}
-            onChange={(e) => setMaxTime(Number(e.target.value))}
-            className="time-slider"
-          />
+          <div className="track-wrapper">
+            <input
+              type="range"
+              min={10}
+              max={MAX_TIME}
+              step={5}
+              value={maxTime}
+              onChange={(e) => setMaxTime(Number(e.target.value))}
+              className="time-slider"
+            />
+          </div>
           <div className="time-range-labels">
             <span>10 min</span>
             <span>3 hr+</span>
@@ -136,7 +138,21 @@ export default function Discover() {
 
         {filtered.length === 0 ? (
           <div className="empty-state">
-            <p>No recipes match your current filters.</p>
+            <div className="empty-dino" aria-hidden="true">
+              <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" width="120" height="80">
+                <ellipse cx="72" cy="58" rx="34" ry="20" fill="#d6cfc7"/>
+                <path d="M42 50 C40 34 41 20 47 13" stroke="#d6cfc7" strokeWidth="14" strokeLinecap="round"/>
+                <ellipse cx="50" cy="11" rx="13" ry="10" fill="#d6cfc7"/>
+                <path d="M104 54 Q116 44 120 32" stroke="#d6cfc7" strokeWidth="10" strokeLinecap="round"/>
+                <rect x="45" y="74" width="11" height="10" rx="4" fill="#d6cfc7"/>
+                <rect x="67" y="74" width="11" height="10" rx="4" fill="#d6cfc7"/>
+                <circle cx="54" cy="9" r="3" fill="#f7f5f2"/>
+                <circle cx="55" cy="8" r="1.5" fill="#7a7570"/>
+                <path d="M56 16 L58 19 L54 19 Z" fill="#c4a882" opacity="0.6"/>
+              </svg>
+            </div>
+            <p className="empty-headline">Nothing roaming in these parts.</p>
+            <p className="empty-sub">Try different filters or clear them all.</p>
             <button className="clear-btn" onClick={clearAll}>Clear filters</button>
           </div>
         ) : (

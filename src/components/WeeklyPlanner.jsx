@@ -39,17 +39,32 @@ export default function WeeklyPlanner() {
   return (
     <div className="planner">
       <div className="planner-header">
-        <h2>Weekly planner</h2>
+        <h2>
+          <span className="train-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="36" height="18">
+              <rect x="2" y="4" width="30" height="14" rx="3"/>
+              <rect x="7" y="1" width="5" height="6" rx="2"/>
+              <rect x="24" y="2" width="8" height="9" rx="2"/>
+              <circle cx="8" cy="20" r="4"/>
+              <circle cx="22" cy="20" r="4"/>
+              <rect x="34" y="6" width="13" height="12" rx="2"/>
+              <circle cx="37" cy="20" r="3"/>
+              <circle cx="44" cy="20" r="3"/>
+              <rect x="1" y="16" width="47" height="2" rx="1" opacity="0.3"/>
+            </svg>
+          </span>
+          Weekly planner
+        </h2>
         {totalRecipes > 0 && (
           <button className="btn-list-toggle" onClick={() => setShowList(!showList)}>
-            {showList ? "Hide shopping list" : "Shopping list"}
+            {showList ? "Hide provisions" : "Show provisions"}
           </button>
         )}
       </div>
 
       {showList && shoppingList.length > 0 && (
         <div className="shopping-list">
-          <h3>Shopping list</h3>
+          <h3>Provisions for the week</h3>
           <ul>
             {shoppingList.map((item, i) => (
               <li key={i}>
@@ -75,7 +90,7 @@ export default function WeeklyPlanner() {
 
               <div className="day-recipes">
                 {dayRecipes.length === 0 ? (
-                  <div className="day-empty">No recipes added</div>
+                  <div className="day-empty">· · · platform empty</div>
                 ) : (
                   dayRecipes.map((r) => (
                     <div key={r.id} className="planner-recipe">
